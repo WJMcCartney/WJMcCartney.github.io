@@ -5,6 +5,10 @@ const grid = document.getElementById("project-grid");
 const filtersEl = document.getElementById("filters");
 let projects = [];
 let activeTag = "All";
+let hasRendered = false;
+const cardCache = new Map(); // slug -> card element, so filtering moves cards instead of rebuilding them
+
+const FLIP_MS = 350;
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
@@ -44,6 +48,10 @@ function media(project) {
   return wrap;
 }
 
+function slugOf(project) {
+  return project.slug || project.title;
+}
+
 function card(project) {
   const links = el("div", { class: "project-links" });
   if (project.demo) links.append(el("a", { class: "btn small primary", href: project.demo, target: "_blank", rel: "noopener" }, "Live demo"));
@@ -54,7 +62,7 @@ function card(project) {
 
   const tags = el("ul", { class: "chips" }, ...(project.tags || []).map((tag) => el("li", {}, tag)));
 
-  return el("article", { class: "card project" },
+  return el("article", { class: "card project", "data-slug": slugOf(project) },
     media(project),
     el("div", { class: "project-body" },
       project.date ? el("div", { class: "project-meta" }, formatDate(project.date)) : null,
@@ -66,10 +74,54 @@ function card(project) {
   );
 }
 
+// FLIP needs a fine pointer and no reduced-motion preference; otherwise cards just swap.
+function canAnimate() {
+  return typeof Element.prototype.animate === "function"
+    && !matchMedia("(prefers-reduced-motion: reduce)").matches
+    && matchMedia("(hover: hover) and (pointer: fine)").matches;
+}
+
 function render() {
   const visible = activeTag === "All" ? projects : projects.filter((p) => (p.tags || []).includes(activeTag));
-  grid.replaceChildren(...visible.map(card));
+  const animate = hasRendered && canAnimate();
+
+  // First: where each current card sits before the swap.
+  const before = new Map();
+  if (animate) {
+    for (const node of grid.querySelectorAll(".project")) before.set(node.dataset.slug, node.getBoundingClientRect());
+  }
+
+  const nodes = visible.map((project) => {
+    const key = slugOf(project);
+    if (!cardCache.has(key)) cardCache.set(key, card(project));
+    return cardCache.get(key);
+  });
+  // Cards that were filtered out are simply dropped; they stay cached for next time.
+  grid.replaceChildren(...nodes);
   if (!visible.length) grid.append(el("p", { class: "muted" }, "No projects yet."));
+
+  // Last + Invert + Play: slide surviving cards from their old spot, fade new ones in.
+  if (animate) {
+    for (const node of nodes) {
+      const from = before.get(node.dataset.slug);
+      const to = node.getBoundingClientRect();
+      if (from) {
+        const dx = from.left - to.left;
+        const dy = from.top - to.top;
+        if (Math.abs(dx) < 1 && Math.abs(dy) < 1) continue;
+        node.animate(
+          [{ transform: `translate(${dx}px, ${dy}px)` }, { transform: "translate(0, 0)" }],
+          { duration: FLIP_MS, easing: "ease" },
+        );
+      } else if (!node.classList.contains("reveal-target") || node.classList.contains("is-visible")) {
+        node.animate(
+          [{ opacity: 0, transform: "scale(0.94)" }, { opacity: 1, transform: "scale(1)" }],
+          { duration: FLIP_MS, easing: "ease" },
+        );
+      }
+    }
+  }
+  hasRendered = true;
 
   for (const button of filtersEl.querySelectorAll("button")) {
     button.setAttribute("aria-pressed", String(button.dataset.tag === activeTag));
