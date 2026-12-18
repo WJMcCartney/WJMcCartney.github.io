@@ -1,4 +1,6 @@
-:root {
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
   --bg: #fafaf9;
   --surface: #ffffff;
   --text: #1c1917;
@@ -11,8 +13,25 @@
   --shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 4px 16px rgb(0 0 0 / 0.04);
 }
 
+/* Dark values. CSS cannot share one list between an attribute selector and a media
+   query, so they appear twice: keep both blocks identical. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f1115;
+  --surface: #171a21;
+  --text: #e8e6e3;
+  --muted: #9a9894;
+  --border: #2a2e37;
+  --accent: #6b9bff;
+  --accent-soft: #1d2740;
+  --accent-text: #0f1115;
+  --shadow: none;
+}
+
+/* No saved choice: follow the system preference. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
     --bg: #0f1115;
     --surface: #171a21;
     --text: #e8e6e3;
@@ -57,7 +76,7 @@ h3 { font-size: 1.1rem; }
 }
 .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 60px; }
 .logo { font-family: "JetBrains Mono", monospace; font-weight: 500; color: var(--text); font-size: 1.1rem; }
-.nav nav { display: flex; gap: clamp(12px, 3vw, 28px); }
+.nav nav { display: flex; gap: clamp(12px, 3vw, 28px); margin-left: auto; margin-right: 14px; }
 .nav nav a { color: var(--muted); font-size: 0.95rem; font-weight: 500; }
 .nav nav a:hover { color: var(--text); text-decoration: none; }
 .nav nav a { position: relative; }
@@ -68,6 +87,31 @@ h3 { font-size: 1.1rem; }
 }
 .nav nav a.active { color: var(--text); }
 .nav nav a.active::after { transform: scaleX(1); }
+
+/* Theme toggle: a sun that morphs into a moon (state follows aria-pressed, set by theme.js) */
+.theme-toggle {
+  display: inline-grid; place-items: center; flex: none;
+  width: 36px; height: 36px; padding: 0; cursor: pointer;
+  border-radius: 50%; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text);
+  transition: border-color 0.15s;
+}
+.theme-toggle:hover { border-color: var(--accent); }
+.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.theme-icon { width: 20px; height: 20px; overflow: visible; }
+.theme-icon .sun-core, .theme-icon .moon-cut, .theme-icon .sun-rays {
+  transform-origin: 12px 12px;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease;
+}
+.theme-icon .sun-core { transform: scale(0.56); }
+.theme-icon .moon-cut { transform: translate(14px, -14px); }
+.theme-toggle[aria-pressed="true"] .sun-core { transform: scale(1); }
+.theme-toggle[aria-pressed="true"] .moon-cut { transform: translate(5px, -5px); }
+.theme-toggle[aria-pressed="true"] .sun-rays { transform: rotate(90deg) scale(0.4); opacity: 0; }
+
+/* Circular reveal when the theme changes (theme.js animates the new snapshot's clip-path) */
+::view-transition-old(root),
+::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 
 /* Scroll progress bar along the top edge of the header */
 .scroll-progress {
@@ -227,7 +271,8 @@ h3 { font-size: 1.1rem; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .btn, .project { transition: none; }
+  .btn, .project, .theme-toggle { transition: none; }
+  .theme-icon .sun-core, .theme-icon .moon-cut, .theme-icon .sun-rays { transition: none; }
   .nav nav a::after, .timeline > li::before { transition: none; }
   .timeline::after { height: 100%; }
   .timeline > li::before { background: var(--accent); border-color: var(--accent); }
