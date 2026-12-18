@@ -54,6 +54,7 @@ body {
   color: var(--text);
   font: 16px/1.6 "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip; /* the full-bleed hero canvas is 100vw wide */
 }
 
 a { color: var(--accent); text-decoration: none; }
@@ -121,7 +122,16 @@ h3 { font-size: 1.1rem; }
 }
 
 /* Hero */
-.hero { padding: clamp(56px, 10vw, 112px) 0 48px; }
+.hero { position: relative; isolation: isolate; padding: clamp(56px, 10vw, 112px) 0 48px; }
+/* Full-bleed three.js dot field behind the hero text (hero-bg.js). Removed from the DOM when skipped. */
+.hero-bg {
+  position: absolute; top: 0; bottom: 0; left: calc(50% - 50vw); width: 100vw; height: 100%;
+  z-index: -1; pointer-events: none;
+  opacity: 0; transition: opacity 1.2s ease;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 65%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 65%, transparent);
+}
+.hero-bg.is-ready { opacity: 1; }
 .eyebrow { font-family: "JetBrains Mono", monospace; color: var(--accent); margin: 0 0 0.5rem; }
 .lead { font-size: clamp(1.05rem, 2vw, 1.25rem); color: var(--muted); max-width: 640px; }
 .lead strong { color: var(--text); font-weight: 600; }
@@ -340,6 +350,7 @@ html:has(dialog[open]) { overflow: hidden; }
   html { scroll-behavior: auto; }
   .btn, .project, .project::before, .theme-toggle { transition: none; }
   .project-dialog, .project-dialog::backdrop { transition: none; }
+  .hero-bg { display: none; }
   .dialog-gallery { scroll-behavior: auto; }
   .theme-icon .sun-core, .theme-icon .moon-cut, .theme-icon .sun-rays { transition: none; }
   .nav nav a::after, .timeline > li::before { transition: none; }
