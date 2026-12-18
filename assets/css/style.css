@@ -332,6 +332,33 @@ html:has(dialog[open]) { overflow: hidden; }
 .js .reveal-target.is-visible { opacity: 1; transform: none; }
 .js .project.is-visible:hover { transform: translateY(-3px); }
 
+/* GitHub activity (github.js) */
+.activity { display: grid; gap: 20px; }
+.repo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 20px; }
+.repo-card { display: flex; flex-direction: column; gap: 8px; }
+.repo-card h3 { margin: 0; overflow-wrap: anywhere; }
+.repo-card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.repo-meta {
+  display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: auto; padding-top: 4px;
+  font-family: "JetBrains Mono", monospace; font-size: 0.8rem; color: var(--muted);
+}
+.commit-card h3 { margin-bottom: 12px; }
+.commit-list { list-style: none; margin: 0; padding: 0; }
+.commit-list li { padding: 10px 0; border-top: 1px solid var(--border); }
+.commit-list li:first-child { border-top: 0; padding-top: 0; }
+.commit-list li:last-child { padding-bottom: 0; }
+.commit-message { font-weight: 500; overflow-wrap: anywhere; }
+.commit-meta { font-family: "JetBrains Mono", monospace; font-size: 0.8rem; color: var(--muted); overflow-wrap: anywhere; }
+.activity-note { margin: 0; font-size: 0.9rem; }
+.activity-fallback p { margin: 0 0 14px; color: var(--muted); }
+/* Loading placeholders: shimmering bars */
+.skeleton-line {
+  display: block; height: 12px; margin: 10px 0; border-radius: 6px;
+  background: linear-gradient(90deg, var(--border) 25%, var(--accent-soft) 50%, var(--border) 75%);
+  background-size: 200% 100%; animation: shimmer 1.4s linear infinite;
+}
+@keyframes shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+
 /* Contact */
 .contact { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding: 32px; }
 .contact p { margin: 0 0 6px; max-width: 520px; }
@@ -356,6 +383,6 @@ html:has(dialog[open]) { overflow: hidden; }
   .nav nav a::after, .timeline > li::before { transition: none; }
   .timeline::after { height: 100%; }
   .timeline > li::before { background: var(--accent); border-color: var(--accent); }
-  .stats span.flip-in, .typing-caret { animation: none; }
+  .stats span.flip-in, .typing-caret, .skeleton-line { animation: none; }
   .js .reveal-target, .js .reveal-target.is-visible { opacity: 1; transform: none; transition: none; }
 }

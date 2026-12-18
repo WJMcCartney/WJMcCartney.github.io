@@ -28,6 +28,7 @@
         <a href="#projects">Projects</a>
         <a href="#skills">Skills</a>
         <a href="#experience">Experience</a>
+        <a href="#activity">Activity</a>
         <a href="#contact">Contact</a>
       </nav>
       <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
@@ -186,6 +187,17 @@
       </div>
     </section>
 
+    <!-- Live GitHub activity (github.js fetches when this section nears the viewport) -->
+    <section id="activity" class="section container">
+      <div class="section-head">
+        <h2>Recently on GitHub</h2>
+        <p>Live from the GitHub API, so this changes as I work.</p>
+      </div>
+      <div class="activity" aria-live="polite">
+        <noscript><p class="muted">Enable JavaScript to see live activity, or visit <a href="https://github.com/WJMcCartney" target="_blank" rel="noopener">github.com/WJMcCartney</a>.</p></noscript>
+      </div>
+    </section>
+
     <!-- Education + Contact -->
     <section id="contact" class="section container">
       <div class="contact card">
@@ -224,6 +236,7 @@
   <script src="assets/js/stats.js" defer></script>
   <script src="assets/js/nav.js" defer></script>
   <script src="assets/js/theme.js" defer></script>
+  <script src="assets/js/github.js" defer></script>
   <script type="module" src="assets/js/hero-bg.js"></script>
 </body>
 </html>
