@@ -41,6 +41,10 @@ async function main() {
   const demo = await ask("Live demo URL (optional)");
   const imageSource = (await ask("Path to a screenshot to copy in (optional; you can drag the file into this window)"))
     .replace(/^["']|["']$/g, "");
+  // Optional detail-dialog content. Extra screenshots and highlights are added by hand (see README).
+  const writeup = (await ask("Write-up for the detail pop-up (optional; type \\n\\n between paragraphs)")).replace(/\\n/g, "\n");
+  const stack = (await ask("Stack for the pop-up, comma separated (optional)"))
+    .split(",").map((t) => t.trim()).filter(Boolean);
   const featured = /^y/i.test(await ask("Feature it at the top? (y/n)", "n"));
 
   const folder = path.join(root, "projects", slug);
@@ -54,7 +58,13 @@ async function main() {
     image = `projects/${slug}/${name}`;
   }
 
-  projects.push({ title, slug, date, summary, tags, image, repo, demo, featured });
+  const entry = { title, slug, date, summary, tags, image, repo, demo, featured };
+  if (writeup || stack.length) {
+    entry.details = {};
+    if (writeup) entry.details.writeup = writeup;
+    if (stack.length) entry.details.stack = stack;
+  }
+  projects.push(entry);
   fs.writeFileSync(jsonPath, JSON.stringify(projects, null, 2) + "\n");
 
   console.log(`\nAdded "${title}".`);

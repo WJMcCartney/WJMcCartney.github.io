@@ -1,5 +1,6 @@
 // Renders the Projects section from projects.json.
 // To add a project, edit projects.json. No changes needed here.
+// Note: project-modal.js reuses el() and formatDate() below, so keep them top-level.
 
 const grid = document.getElementById("project-grid");
 const filtersEl = document.getElementById("filters");
@@ -62,7 +63,11 @@ function card(project) {
 
   const tags = el("ul", { class: "chips" }, ...(project.tags || []).map((tag) => el("li", {}, tag)));
 
-  return el("article", { class: "card project", "data-slug": slugOf(project) },
+  // Focusable so keyboard users can open the detail dialog (project-modal.js).
+  return el("article", {
+    class: "card project", "data-slug": slugOf(project),
+    tabindex: "0", "aria-haspopup": "dialog", "aria-label": `${project.title}: view details`,
+  },
     media(project),
     el("div", { class: "project-body" },
       project.date ? el("div", { class: "project-meta" }, formatDate(project.date)) : null,
@@ -127,7 +132,7 @@ function render() {
     button.setAttribute("aria-pressed", String(button.dataset.tag === activeTag));
   }
 
-  document.dispatchEvent(new CustomEvent("projects:rendered"));
+  document.dispatchEvent(new CustomEvent("projects:rendered", { detail: { projects } }));
 }
 
 function buildFilters() {

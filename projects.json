@@ -8,7 +8,13 @@
     "image": "projects/sae-dashboard/cover.png",
     "repo": "",
     "demo": "",
-    "featured": true
+    "featured": true,
+    "details": {
+      "writeup": "A remote data acquisition system and live dashboard for the CSU Society of Automotive Engineers, built to address recurring issues on the team's competition vehicle.\n\nThe dashboard helps the team spot failure points before parts break, which improves both safety and efficiency. I have led its development since September 2023.",
+      "stack": ["Python", "Data acquisition", "Dashboard"],
+      "images": [],
+      "highlights": ["Project lead since September 2023", "Spots failure points before parts break", "Improves safety and efficiency for the team"]
+    }
   },
   {
     "title": "Portfolio Website",
@@ -19,6 +25,12 @@
     "image": "",
     "repo": "https://github.com/WJMcCartney/WJMcCartney.github.io",
     "demo": "",
-    "featured": false
+    "featured": false,
+    "details": {
+      "writeup": "This site: plain HTML, CSS, and JavaScript hosted on GitHub Pages, with no build step and no dependencies.\n\nProjects load from a single JSON file, so adding new work takes about a minute.",
+      "stack": ["HTML", "CSS", "JavaScript", "GitHub Pages"],
+      "images": [],
+      "highlights": ["No build step and no dependencies", "Projects load from one JSON file", "Light and dark themes"]
+    }
   }
 ]

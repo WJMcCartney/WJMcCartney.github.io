@@ -8,6 +8,7 @@ Plain HTML, CSS, and JavaScript. No build step and no dependencies.
 index.html            page content (about, skills, experience, contact)
 assets/css/style.css  styles (light and dark mode)
 assets/js/main.js     renders the Projects section from projects.json
+assets/js/*.js        other behaviour: theme, card effects, project pop-up, scroll effects
 projects.json         list of projects shown on the site
 projects/<slug>/      screenshots for each project
 add-project.js        helper that adds a project for you
@@ -22,7 +23,7 @@ serve.js              local preview server
 node add-project.js
 ```
 
-It asks for a title, summary, tags, links, and a screenshot path. Then it creates `projects/<slug>/`, copies the screenshot in as `cover.png`, and adds the entry to `projects.json`. Upload or push the changes and you're done.
+It asks for a title, summary, tags, links, a screenshot path, and an optional write-up and stack for the pop-up. Then it creates `projects/<slug>/`, copies the screenshot in as `cover.png`, and adds the entry to `projects.json`. Upload or push the changes and you're done.
 
 ### Option B: by hand (works on github.com too)
 
@@ -43,6 +44,21 @@ It asks for a title, summary, tags, links, and a screenshot path. Then it create
    ```
    Separate entries with a comma. Leave `repo`, `demo`, or `image` as `""` to hide them; a project without an image gets an initials placeholder.
 3. Commit. GitHub Pages updates in about a minute.
+
+### Optional pop-up details
+
+Clicking a project card opens a pop-up. Without extra data it shows the summary, tags and links. Add an optional `details` object to the entry for more:
+
+```json
+"details": {
+  "writeup": "First paragraph.\n\nSecond paragraph, separated by a blank line. Plain text only.",
+  "stack": ["React", "Firebase"],
+  "images": ["projects/my-project/1.png", "projects/my-project/2.png"],
+  "highlights": ["Short bullet", "Another bullet"]
+}
+```
+
+Every field is optional. `images` are shown after the cover image in a scrollable gallery; `stack` replaces the tags in the pop-up. `node add-project.js` asks for the write-up and stack; add `images` and `highlights` by hand.
 
 Tag filter buttons are generated automatically from the tags you use. `featured: true` projects show first, then newest by date.
 
