@@ -74,6 +74,8 @@ function render() {
   for (const button of filtersEl.querySelectorAll("button")) {
     button.setAttribute("aria-pressed", String(button.dataset.tag === activeTag));
   }
+
+  document.dispatchEvent(new CustomEvent("projects:rendered"));
 }
 
 function buildFilters() {

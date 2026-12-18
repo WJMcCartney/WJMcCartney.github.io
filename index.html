@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>William McCartney | Portfolio</title>
   <meta name="description" content="William McCartney is a Computer Science student at Cleveland State University and a full-stack developer.">
+  <script>document.documentElement.classList.add("js");</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
@@ -12,6 +13,7 @@
 </head>
 <body>
   <header class="nav">
+    <div class="scroll-progress" aria-hidden="true"></div>
     <div class="container nav-inner">
       <a class="logo" href="#top">WM</a>
       <nav>
@@ -28,6 +30,7 @@
     <section class="hero container">
       <p class="eyebrow">Hi, I'm</p>
       <h1>William McCartney</h1>
+      <p class="typing" aria-label="Full-stack developer, 2× hackathon winner, data dashboard builder"><span class="typing-text" aria-hidden="true">full-stack developer</span><span class="typing-caret" aria-hidden="true"></span></p>
       <p class="lead">
         Full-stack developer and Computer Science student at <strong>Cleveland State University</strong>.
         I build web apps, data dashboards, and hackathon projects, and I've won the CSU Hackathon twice.
@@ -38,9 +41,9 @@
         <a class="btn" href="mailto:w.j.mccartney2002@gmail.com">Email me</a>
       </div>
       <ul class="stats">
-        <li><span>2×</span>CSU Hackathon winner</li>
-        <li><span>Dec 2026</span>B.S. Computer Science, Math minor</li>
-        <li><span>3+ yrs</span>building for the web</li>
+        <li><span data-count="2" data-suffix="×">2×</span>CSU Hackathon winner</li>
+        <li><span data-flip>Dec 2026</span>B.S. Computer Science, Math minor</li>
+        <li><span data-count="3" data-suffix="+ yrs">3+ yrs</span>building for the web</li>
       </ul>
     </section>
 
@@ -183,5 +186,10 @@
   </footer>
 
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/timeline.js" defer></script>
+  <script src="assets/js/reveal.js" defer></script>
+  <script src="assets/js/typing.js" defer></script>
+  <script src="assets/js/stats.js" defer></script>
+  <script src="assets/js/nav.js" defer></script>
 </body>
 </html>

@@ -60,6 +60,21 @@ h3 { font-size: 1.1rem; }
 .nav nav { display: flex; gap: clamp(12px, 3vw, 28px); }
 .nav nav a { color: var(--muted); font-size: 0.95rem; font-weight: 500; }
 .nav nav a:hover { color: var(--text); text-decoration: none; }
+.nav nav a { position: relative; }
+.nav nav a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; border-radius: 2px;
+  background: var(--accent); transform: scaleX(0); transform-origin: left;
+  transition: transform 0.25s ease;
+}
+.nav nav a.active { color: var(--text); }
+.nav nav a.active::after { transform: scaleX(1); }
+
+/* Scroll progress bar along the top edge of the header */
+.scroll-progress {
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: var(--accent); transform-origin: left;
+  transform: scaleX(var(--scroll, 0));
+}
 
 /* Hero */
 .hero { padding: clamp(56px, 10vw, 112px) 0 48px; }
@@ -83,8 +98,24 @@ h3 { font-size: 1.1rem; }
   list-style: none; padding: 0; margin: 48px 0 0;
   display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 16px;
 }
-.stats li { color: var(--muted); font-size: 0.9rem; border-left: 2px solid var(--accent); padding-left: 14px; }
-.stats span { display: block; color: var(--text); font-size: 1.4rem; font-weight: 700; }
+.stats li { color: var(--muted); font-size: 0.9rem; border-left: 2px solid var(--accent); padding-left: 14px; perspective: 400px; }
+.stats span { display: block; color: var(--text); font-size: 1.4rem; font-weight: 700; font-variant-numeric: tabular-nums; min-width: 8ch; }
+.stats span.flip-in { animation: flip-in 0.6s ease-out both; }
+@keyframes flip-in {
+  from { opacity: 0; transform: rotateX(-90deg); }
+  to { opacity: 1; transform: rotateX(0); }
+}
+
+/* Typing line in the hero */
+.typing {
+  font-family: "JetBrains Mono", monospace; font-size: 1.1rem; color: var(--accent);
+  min-height: 1.6em; margin: 0 0 0.5rem;
+}
+.typing-caret {
+  display: inline-block; width: 2px; height: 1em; margin-left: 2px; vertical-align: -0.15em;
+  background: var(--accent); animation: caret-blink 1s steps(1) infinite;
+}
+@keyframes caret-blink { 50% { opacity: 0; } }
 
 /* Sections */
 .section { padding: 56px 0; }
@@ -140,12 +171,28 @@ h3 { font-size: 1.1rem; }
 .skill-groups h3 { margin-bottom: 14px; }
 
 /* Timeline */
-.timeline { list-style: none; padding: 0; margin: 0 0 32px; }
+.timeline { list-style: none; position: relative; padding: 0 0 0 28px; margin: 0 0 32px; }
+/* Vertical line down the left edge: a track plus an accent fill driven by --progress (0-1) */
+.timeline::before,
+.timeline::after {
+  content: ""; position: absolute; left: 0; top: 0; width: 2px; border-radius: 2px;
+}
+.timeline::before { bottom: 0; background: var(--border); }
+.timeline::after { height: calc(var(--progress, 0) * 100%); background: var(--accent); }
 .timeline > li {
+  position: relative;
   display: grid; grid-template-columns: 170px 1fr; gap: 24px;
   padding: 22px 0; border-top: 1px solid var(--border);
 }
 .timeline > li:last-child { border-bottom: 1px solid var(--border); }
+/* Dot per entry, centred on the line; turns accent once the line reaches it */
+.timeline > li::before {
+  content: ""; position: absolute; left: -32px; top: 26px; width: 10px; height: 10px;
+  box-sizing: border-box; border-radius: 50%;
+  background: var(--bg); border: 2px solid var(--border);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+.timeline > li.is-lit::before { background: var(--accent); border-color: var(--accent); }
 .when { color: var(--muted); font-size: 0.9rem; font-family: "JetBrains Mono", monospace; padding-top: 2px; }
 .org { color: var(--accent); margin: 0 0 8px; font-weight: 500; }
 .what ul { margin: 0; padding-left: 18px; color: var(--muted); }
@@ -154,6 +201,15 @@ h3 { font-size: 1.1rem; }
 .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 20px; }
 .plain { margin: 0; padding-left: 18px; }
 .plain li + li { margin-top: 6px; }
+
+/* Scroll reveal: hidden only when html.js is set and reveal.js has marked the element */
+.js .reveal-target {
+  opacity: 0; transform: translateY(16px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.js .reveal-target.is-visible { opacity: 1; transform: none; }
+.js .project.is-visible:hover { transform: translateY(-3px); }
 
 /* Contact */
 .contact { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding: 32px; }
@@ -172,4 +228,9 @@ h3 { font-size: 1.1rem; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .btn, .project { transition: none; }
+  .nav nav a::after, .timeline > li::before { transition: none; }
+  .timeline::after { height: 100%; }
+  .timeline > li::before { background: var(--accent); border-color: var(--accent); }
+  .stats span.flip-in, .typing-caret { animation: none; }
+  .js .reveal-target, .js .reveal-target.is-visible { opacity: 1; transform: none; transition: none; }
 }
